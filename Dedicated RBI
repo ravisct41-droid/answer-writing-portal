@@ -1,0 +1,95 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Answer Writing Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    textarea {
+      width: 100%;
+      height: 300px;
+      font-size: 16px;
+      padding: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    #timer {
+      font-weight: bold;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Daily Answer Writing</h2>
+
+<p><b>Question:</b> Discuss the role of RBI in ensuring financial stability.</p>
+
+<p>Time Left: <span id="timer">15:00</span></p>
+
+<textarea id="answerBox" placeholder="Write your answer here..."></textarea>
+
+<br>
+<button onclick="submitAnswer()">Submit</button>
+
+<script>
+  let box = document.getElementById("answerBox");
+
+  // Disable paste
+  box.addEventListener("paste", function(e) {
+    e.preventDefault();
+    alert("Copy-paste is not allowed.");
+  });
+
+  // Disable copy & cut
+  box.addEventListener("copy", e => e.preventDefault());
+  box.addEventListener("cut", e => e.preventDefault());
+
+  // Disable right click
+  document.addEventListener("contextmenu", e => e.preventDefault());
+
+  // Disable Ctrl+V & Ctrl+C
+  document.addEventListener("keydown", function(e) {
+    if (e.ctrlKey && (e.key === "v" || e.key === "c")) {
+      e.preventDefault();
+    }
+  });
+
+  // Timer
+  let time = 900; // 15 minutes
+
+  let countdown = setInterval(function() {
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+
+    document.getElementById("timer").innerText =
+      minutes + ":" + (seconds < 10 ? "0" + seconds : seconds);
+
+    time--;
+
+    if (time < 0) {
+      clearInterval(countdown);
+      alert("Time is up! Submitting...");
+      submitAnswer();
+    }
+  }, 1000);
+
+  function submitAnswer() {
+    alert("Answer submitted successfully!");
+  }
+</script>
+
+</body>
+</html>
